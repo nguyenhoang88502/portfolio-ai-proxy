@@ -77,6 +77,20 @@ export function sanitizeMessages(messages, { maxMessages = 20, maxChars = 4000 }
     }));
 }
 
+/**
+ * Thinking mode is off by default: every task here is extraction or lookup, and
+ * reasoning tokens were the bulk of the latency (and of the empty-content
+ * failures, since they count against max_tokens). DEEPSEEK_THINKING=enabled
+ * turns it back on without a code change.
+ */
+function thinkingEnabled(override) {
+  if (typeof override === 'boolean') return override;
+  return String(process.env.DEEPSEEK_THINKING || '').toLowerCase() === 'enabled';
+}
+
+// Set once DeepSeek refuses the parameter, so a warm instance stops paying for the retry.
+let thinkingParamRejected = false;
+
 /** One place that knows how to talk to DeepSeek. */
 export async function callDeepSeek({
   system,
@@ -85,6 +99,7 @@ export async function callDeepSeek({
   temperature = 0.7,
   jsonMode = false,
   withMeta = false,
+  thinking,
 }) {
   const key = process.env.DEEPSEEK_API_KEY;
   if (!key) throw new Error('missing_api_key');
@@ -96,15 +111,31 @@ export async function callDeepSeek({
     temperature,
   };
   if (jsonMode) body.response_format = { type: 'json_object' };
+  if (!thinkingParamRejected) {
+    body.thinking = { type: thinkingEnabled(thinking) ? 'enabled' : 'disabled' };
+  }
 
-  const res = await fetch('https://api.deepseek.com/chat/completions', {
+  const post = (payload) => fetch('https://api.deepseek.com/chat/completions', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
       Authorization: `Bearer ${key}`,
     },
-    body: JSON.stringify(body),
+    body: JSON.stringify(payload),
   });
+
+  let res = await post(body);
+
+  // A model or API version without the switch must not take the whole request down with it.
+  if (res.status === 400 && body.thinking) {
+    const detail = await res.clone().text().catch(() => '');
+    if (/thinking/i.test(detail)) {
+      console.error('[proxy] thinking parameter rejected, retrying without it:', detail.slice(0, 200));
+      thinkingParamRejected = true;
+      delete body.thinking;
+      res = await post(body);
+    }
+  }
 
   if (!res.ok) {
     const detail = await res.text().catch(() => '');
@@ -177,7 +208,7 @@ export class JsonCallError extends Error {
   }
 }
 
-export async function callJson({ system, messages, maxTokens = 4000, temperature = 0.2 }) {
+export async function callJson({ system, messages, maxTokens = 4000, temperature = 0.2, thinking }) {
   let lastRaw = '';
   let truncated = false;
 
@@ -194,6 +225,7 @@ export async function callJson({ system, messages, maxTokens = 4000, temperature
         temperature,
         jsonMode: attempt === 'json',
         withMeta: true,
+        thinking,
       });
       lastRaw = text;
       const parsed = extractJson(text);

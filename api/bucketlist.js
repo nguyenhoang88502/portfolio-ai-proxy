@@ -101,6 +101,8 @@ async function taskNormalize(body) {
     messages: [{ role: 'user', content: user }],
     maxTokens: 4000,
     temperature: 0.2,
+    // Chuẩn hoá chữ OCR là chép lại cho gọn, không cần suy luận -- luôn tắt, kể cả khi bật cho task khác.
+    thinking: false,
   });
 
   const catValues = cats.map((c) => c.v);
