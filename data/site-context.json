@@ -39,8 +39,7 @@
         "Consolidating line capacity and SKUs per line into a 2027 capacity baseline, with a staging, mapping and validation log behind every number.",
         "Mapping factory lines for a VSM from line master data and loss measures; trained in GSTD (Go See Think Do) problem solving and DMAIC.",
         "In progress; no results claimed; never share factory figures."
-      ],
-      "pillar_context": "Nestlé factories run the NCE (Nestlé Continuous Excellence) pillar system: GA&FI (Goal Alignment & Focused Improvement, Hoang's pillar), AM (Autonomous Maintenance/Manufacturing), PM (Planned Maintenance), Quality, SHE, E&T (Education & Training), LVS (Lean Value Stream). GA&FI is one combined pillar, not 'TPM pillars'."
+      ]
     },
     {
       "role": "New Product Introduction (NPI) Intern",
@@ -85,8 +84,7 @@
       "capacity analysis",
       "line balancing",
       "packaging analysis",
-      "time study",
-      "Nestlé NCE pillars (GA&FI)"
+      "time study"
     ],
     "analytics": [
       "ETL (Pentaho)",
