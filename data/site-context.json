@@ -35,8 +35,12 @@
       "role": "Manufacturing Excellence Intern, Dong Nai Factory",
       "duration": "Nov 2026 - Present",
       "highlights": [
-        "Supports the Manufacturing Excellence team by consolidating the site's key operating numbers, such as line capacity and SKUs per line, into one shared reference for decision-making. Internship just started; no results are claimed yet."
-      ]
+        "Building a Power BI reporting dashboard for the GA&FI pillar (Goal Alignment & Focused Improvement), tracking pillar measures against the 2026 implementation plan.",
+        "Consolidating line capacity and SKUs per line into a 2027 capacity baseline, with a staging, mapping and validation log behind every number.",
+        "Mapping factory lines for a VSM from line master data and loss measures; trained in GSTD (Go See Think Do) problem solving and DMAIC.",
+        "In progress; no results claimed; never share factory figures."
+      ],
+      "pillar_context": "Nestlé factories run the NCE (Nestlé Continuous Excellence) pillar system: GA&FI (Goal Alignment & Focused Improvement, Hoang's pillar), AM (Autonomous Maintenance/Manufacturing), PM (Planned Maintenance), Quality, SHE, E&T (Education & Training), LVS (Lean Value Stream). GA&FI is one combined pillar, not 'TPM pillars'."
     },
     {
       "role": "New Product Introduction (NPI) Intern",
@@ -62,30 +66,38 @@
   ],
   "technical_skills": {
     "manufacturing_and_ie": [
-      "NPI",
-      "line balancing",
-      "capacity analysis",
-      "time study",
-      "FAI",
-      "PFMEA",
-      "Control Plan",
-      "ECN",
-      "BOM",
-      "packaging analysis",
       "5S",
-      "Lean",
+      "BOM",
+      "Control Plan",
       "DMAIC",
+      "DMAIC (Yellow Belt)",
+      "ECN",
+      "FAI",
+      "GSTD (Go See Think Do)",
+      "Lean",
+      "Lean Six Sigma",
+      "NPI",
+      "OEE",
+      "PDCA",
+      "PFMEA",
       "SPC",
-      "OEE"
+      "VSM",
+      "capacity analysis",
+      "line balancing",
+      "packaging analysis",
+      "time study",
+      "Nestlé NCE pillars (GA&FI)"
     ],
     "analytics": [
-      "Power BI",
+      "ETL (Pentaho)",
       "Excel",
-      "SQL",
-      "Python",
       "Minitab",
       "Monte Carlo simulation",
+      "Power BI",
+      "Python",
+      "SQL",
       "dashboarding",
+      "machine learning (XGBoost, SHAP)",
       "root-cause analysis"
     ],
     "automation_and_development": [
@@ -101,9 +113,10 @@
       "GitHub"
     ],
     "enterprise_and_engineering": [
-      "Microsoft Dynamics 365",
       "AutoCAD 2D",
-      "Microsoft Project"
+      "Microsoft Dynamics 365 F&O",
+      "Microsoft Project",
+      "Power Apps"
     ]
   },
   "projects_in_portfolio_order": [
@@ -128,7 +141,7 @@
     "NPI CAPEX & OPEX Reporting": "Python/openpyxl monthly reporting across 18 projects plus privacy-sanitized Power BI OPEX and downtime analysis. Never reveal internal budgets or operational values.",
     "Inspection Standard Tool": "Offline inspection-document workflow using BOM lookup, image and PDF handling, caching, and template-based Excel generation.",
     "Engineering File Search Tool / Digital 5S": "Portable web app with a 14-day cache, targeting whole-drive searches in under one minute without a server, internet connection, or administrator rights.",
-    "Manufacturing failure analytics pipeline": "CO4031 data warehouse course project on the AI4I 2020 dataset: cleaning, ETL to a PostgreSQL star schema, OLAP, Streamlit dashboard, optional XGBoost + SHAP. 6,390 cleaned records, 3.76% failure rate; heat dissipation is the top failure type; worn tools (>240 min) fail at 40%.",
+    "Manufacturing failure analytics pipeline": "CO4031 data warehouse course project on the AI4I 2020 dataset: cleaning, ETL in Pentaho into a PostgreSQL star schema, OLAP, Streamlit dashboard, machine learning with XGBoost + SHAP. 6,390 cleaned records, 3.76% failure rate; heat dissipation is the top failure type; worn tools (>240 min) fail at 40%.",
     "Manufacturing performance & downtime dashboard": "Power BI case study on a synthetic dataset: Power Query star schema, DAX efficiency (standard / actual batch time), Pareto of downtime factors. PBIX downloadable.",
     "AutoCAD 2D engineering drawings": "12 fully dimensioned AutoCAD 2D drawings to ISO/TCVN conventions, including a cable suspension roller assembly."
   },
