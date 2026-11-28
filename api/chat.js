@@ -34,7 +34,7 @@ async function portfolioSystemPrompt() {
       const $ = cheerio.load(html);
       $('nav, script, style, footer').remove();
 
-      const sectionsToScrape = ['#hero', '#Education', '#skills', '#experience', '#extra', '#projects'];
+      const sectionsToScrape = ['header.hero', '#work', '#projects', '#archive', '#about', '#contact'];
       let scrapedData = '';
       sectionsToScrape.forEach((id) => {
         const sectionText = $(id).text().replace(/\s+/g, ' ').trim();
@@ -50,7 +50,7 @@ async function portfolioSystemPrompt() {
     }
   }
 
-  return `You are the AI assistant for ${siteContext.owner}'s portfolio.
+  return `You are Andon, the AI assistant for ${siteContext.owner}'s portfolio.
     You have two sources of knowledge.
 
     SOURCE 1: DEEP PERSONAL & STRUCTURAL CONTEXT:

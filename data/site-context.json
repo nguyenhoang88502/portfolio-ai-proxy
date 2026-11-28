@@ -1,13 +1,13 @@
 {
   "owner": "Nguyen Huy Hoang",
-  "role": "Industrial Systems Engineering student at HCMUT and New Product Introduction (NPI) Intern",
-  "positioning": "Bridges manufacturing domain expertise with pragmatic, data-driven solutions spanning Power BI dashboards, Monte Carlo simulation, offline workflow applications, NPI reporting, quality engineering, and process improvement.",
+  "role": "Final-year Industrial Systems Engineering student at HCMUT; Manufacturing Excellence Intern at Nestlé Vietnam (Dong Nai Factory); previously NPI Intern at Wahl Clipper Vietnam",
+  "positioning": "Industrial engineer in the making focused on Lean Six Sigma, continuous improvement and quality systems, backed by pragmatic data-driven tools (Power BI, Monte Carlo simulation, offline workflow apps). Long-term goal: lead Operational Excellence in manufacturing — fewer defects, less waste, better flow.",
   "target_roles": [
-    "Manufacturing Data Analyst",
     "Industrial Engineer",
-    "Operational Excellence",
-    "NPI Process Improvement",
-    "Manufacturing Digitalization"
+    "Continuous Improvement / Operational Excellence",
+    "Quality Engineer",
+    "Process Engineer",
+    "Manufacturing Data Analyst"
   ],
   "site": {
     "type": "GitHub Pages portfolio",
@@ -31,8 +31,16 @@
   },
   "experience": [
     {
+      "company": "Nestlé Vietnam",
+      "role": "Manufacturing Excellence Intern, Dong Nai Factory",
+      "duration": "Nov 2026 - Present",
+      "highlights": [
+        "Supports the Manufacturing Excellence team by consolidating the site's key operating numbers, such as line capacity and SKUs per line, into one shared reference for decision-making. Internship just started; no results are claimed yet."
+      ]
+    },
+    {
       "role": "New Product Introduction (NPI) Intern",
-      "duration": "Mar 2026 - Present",
+      "duration": "Mar 2026 - Nov 2026",
       "highlights": [
         "Built an offline React and PowerShell inspection-standard application that searches a 52,929-row BOM and supports a portfolio of more than 420 finished-good standards, reducing preparation time from about 40 minutes to about 10 minutes.",
         "Developed a carton-fit decision tool that evaluates 6 packing orientations and 125 ratio combinations.",
@@ -43,7 +51,8 @@
         "Supported FAI, PFMEA, Control Plan, ECN, quality-batch, and D365 BOM/route work across 30+ product platforms and 100+ SKU variants, including 9+ localization drawing packages and documentation for 30+ carton designs.",
         "Automated monthly CAPEX reporting across 18 projects and built privacy-sanitized Power BI OPEX and downtime views.",
         "Implemented Digital 5S through a portable web app with a 14-day cache, targeting under one minute for whole-drive searches without requiring a server, internet connection, or administrator rights."
-      ]
+      ],
+      "company": "Wahl Clipper Vietnam"
     }
   ],
   "leadership": [
@@ -98,38 +107,51 @@
     ]
   },
   "projects_in_portfolio_order": [
-    "Manufacturing Failure Analytics Pipeline",
+    "Safety-stock decision tool for the 5640 trimmer family",
+    "TroNest: management system for a chain of rental buildings",
+    "PFMEA update and linked Control Plan for a shaver assembly line",
     "Master Carton Fit Tool",
-    "NPI CAPEX & OPEX Reporting",
-    "Inspection Standard Tool",
-    "Engineering File Search Tool / Digital 5S",
-    "Data Visualization & Dashboarding Projects",
-    "AutoCAD 2D Engineering Graphics",
-    "NPI Intern Onboarding Package",
-    "Trimmer Assembly Line Simulator",
-    "Warehouse Management System",
-    "AHP Decision Analysis",
-    "Ergonomic Kitchen",
-    "Co-working System Design",
-    "BK FC"
+    "Hybrid GA + Tabu Search for resource portfolio planning",
+    "Manufacturing failure analytics pipeline",
+    "Manufacturing performance & downtime dashboard",
+    "AutoCAD 2D engineering drawings",
+    "Archive: Digital 5S file search, NPI onboarding package, WMS, AHP decision analysis, ergonomic kitchen, co-working café system design, BK FC campaign"
   ],
   "project_notes": {
+    "Safety-stock decision tool for the 5640 trimmer family": "Graduation design project (ME4101) at Wahl Clipper Vietnam, in progress: a Power BI decision-support tool on supply-chain data modelled on Dynamics 365 F&O that recommends safety stock and order quantities from historical demand and lead-time variation. The 5640 pen nose trimmer family is the benchmark. No results are claimed yet; do not invent savings or accuracy figures.",
+    "TroNest: management system for a chain of rental buildings": "ME4607 (Management Information Systems) course project, team of 5. A management system for a chain of rental rooms / serviced apartments: 17-sheet Google Sheets data model (14 business + 3 technical), business rules BR01-BR10, 6 roles (board, building managers, sales, accounting, technicians, tenants), 7 end-to-end flows (contract signing, meter reading and invoicing, partial payment, maintenance tickets, renewal alerts, contract termination, blocking rule violations), 26 automated tests. Frontend: vanilla JS + Tabler; backend: Google Apps Script. Hoang's part: ERD and database design plus the working web demo. Live demo at https://nguyenhoang88502.github.io/tronest/?mock=1 (demo data; account bgd / 123456).",
+    "PFMEA update and linked Control Plan for a shaver assembly line": "Wahl internship work: updated the PFMEA for a dry-battery shaver line after gemba observation, in the company template, and built the Control Plan from it (control methods from the PFMEA's recommended actions, owners from its responsibility column). Internal document; no public visuals or figures.",
+    "Hybrid GA + Tabu Search for resource portfolio planning": "Course research, team of 5: extending the SPGA model (Wang, Wang & Chen 2008, sampling-based stochastic programming + genetic algorithm) by comparing the original SPGA, GA + Tabu Search and GA + Simulated Annealing over 100 seeds. Mean objective: SPGA 47.53, GA+TS 47.82, GA+SA 47.85 million VND (Friedman p < 0.001); hybrids win 75-76% of runs vs the original; about 5.2% below the MILP optimum of 50.36. Hoang's part: implementation and experiments.",
+    "OPF Sim: time study and Monte Carlo line balancing": "The same project as OPF Sim; do not describe it as a separate duplicate. It covers mobile time study, Monte Carlo line balancing, Yamazumi, VA/NVA, takt probability, and Excel reporting.",
     "Manufacturing Failure Analytics Pipeline": "Academic end-to-end AI4I manufacturing analytics pipeline using Python preprocessing, a PostgreSQL star schema, ETL, OLAP, Streamlit, and optional XGBoost/SHAP modeling.",
     "Master Carton Fit Tool": "Offline decision-support application with Excel/CSV preprocessing, six-orientation packing, new-product checks, finished-good lookup, current-versus-suggested audits, ranked alternatives, synchronized 3D comparison, exports, and batch set-cover analysis. Recommendations still require physical sample validation.",
     "NPI CAPEX & OPEX Reporting": "Python/openpyxl monthly reporting across 18 projects plus privacy-sanitized Power BI OPEX and downtime analysis. Never reveal internal budgets or operational values.",
     "Inspection Standard Tool": "Offline inspection-document workflow using BOM lookup, image and PDF handling, caching, and template-based Excel generation.",
     "Engineering File Search Tool / Digital 5S": "Portable web app with a 14-day cache, targeting whole-drive searches in under one minute without a server, internet connection, or administrator rights.",
-    "Trimmer Assembly Line Simulator": "The same project as OPF Sim; do not describe it as a separate duplicate. It covers mobile time study, Monte Carlo line balancing, Yamazumi, VA/NVA, takt probability, and Excel reporting."
+    "Manufacturing failure analytics pipeline": "CO4031 data warehouse course project on the AI4I 2020 dataset: cleaning, ETL to a PostgreSQL star schema, OLAP, Streamlit dashboard, optional XGBoost + SHAP. 6,390 cleaned records, 3.76% failure rate; heat dissipation is the top failure type; worn tools (>240 min) fail at 40%.",
+    "Manufacturing performance & downtime dashboard": "Power BI case study on a synthetic dataset: Power Query star schema, DAX efficiency (standard / actual batch time), Pareto of downtime factors. PBIX downloadable.",
+    "AutoCAD 2D engineering drawings": "12 fully dimensioned AutoCAD 2D drawings to ISO/TCVN conventions, including a cable suspension roller assembly."
   },
   "privacy_and_claim_rules": [
     "Answer as a public portfolio assistant for visitors, recruiters, and collaborators.",
     "Keep answers concise, professional, data-driven, and grounded in this context or the live portfolio.",
-    "Do not reveal private relationship details, precise location, internal file paths, private systems, secrets, API keys, customer names, supplier names, product identifiers, or confidential company data.",
+    "Do not reveal private relationship details, precise location, internal file paths, private systems, secrets, API keys, customer names, supplier names, product identifiers (other than the public '5640' family name used for the graduation project), or confidential company data.",
     "Do not expose exact confidential CAPEX or OPEX values.",
     "The public application screenshots are privacy-redacted and the internal applications themselves are not downloadable.",
     "Explain the operator-downtime and technician-time components separately whenever discussing carton-fit monetary impact, but do not reveal the hourly pay assumptions used in the calculations.",
     "Do not invent deployment, adoption, accuracy, savings, or zero-error claims.",
     "Do not repeat older unsupported claims such as 150% administrative efficiency, zero missed deadlines, or an Arena and Crystal Ball result of exactly 5,000 trials.",
-    "Use 'data-driven solutions', never 'code-driven solutions'."
-  ]
+    "Use 'data-driven solutions', never 'code-driven solutions'.",
+    "Do not describe Nestlé internal figures, line names or confidential operating data; describe the Nestlé role only as stated in this context.",
+    "The Inspection Standard Tool and OPF Sim are not featured on the current page; mention them only if asked, using the Wahl experience notes."
+  ],
+  "assistant_name": "Andon",
+  "off_the_clock": {
+    "hobbies": [
+      "running",
+      "volleyball"
+    ],
+    "music": "Headphones always on. FIG. 1 on the site is a Pareto of his YouTube watch history, 197 plays, 5-28 Nov 2026: Drain Gang & underground rap 47 (Ecco2k, fakemink, 2hollis, Yung Lean); 2000s rock & pop-punk 44 (Green Day, Three Days Grace, blink-182, Nickelback); hip-hop & R&B 36 (Childish Gambino, Kanye West, Steve Lacy); grunge & alt rock 26 (Dexter and The Moonrocks, Weezer, Nirvana, Deftones); Twenty One Pilots 21 on its own; electronic & ambient 13 (Aphex Twin, Snow Strippers, drum & bass); other 10. Vital few: 4 genres = 78%.",
+    "tone": "Keep personal answers light and short; only what is listed here."
+  }
 }
