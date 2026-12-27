@@ -26,6 +26,17 @@
  *
  *   task: "chat"       { messages[] }
  *       -> { text }
+ *
+ *   task: "agent"      { messages[], vocab, ctx }
+ *       -> { message: { content, tool_calls[] } }
+ *         One step of the assistant loop. The page runs the tool_calls against
+ *         its own data and posts the results back as `tool` messages.
+ *
+ *   task: "asr"        { audio: base64 WAV/Ogg, mime }
+ *       -> { text }      DeepSeek speech-to-text.
+ *
+ *   task: "tts"        { text, voice: stella|tide }
+ *       -> audio/wav     DeepSeek text-to-speech, streamed through.
  */
 
 import {
@@ -37,6 +48,8 @@ import {
   JsonCallError,
   fail,
 } from './_shared.js';
+import { agentStep, transcribe, synthesize } from './_saigon_agent.js';
+import { Readable } from 'node:stream';
 
 const CATEGORY_FALLBACK = [
   { v: 'eat', label: 'Ăn uống' },
@@ -355,8 +368,37 @@ export default async function handler(request, response) {
   const task = String(body.task || '').toLowerCase();
 
   try {
+    if (task === 'tts') {
+      const r = await synthesize(body);
+      if (r.error) return fail(response, 422, r.error);
+      response.status(200);
+      response.setHeader('Content-Type', r.response.headers.get('content-type') || 'audio/wav');
+      response.setHeader('Cache-Control', 'no-store');
+      Readable.fromWeb(r.response.body).pipe(response);
+      return;
+    }
+
     let result;
     switch (task) {
+      case 'agent': {
+        const { cats, moods } = vocabOf(body);
+        const ctx = body.ctx && typeof body.ctx === 'object' ? body.ctx : {};
+        result = await agentStep({
+          messages: body.messages,
+          cats,
+          moods,
+          ctx: {
+            now: String(ctx.now || '').slice(0, 60),
+            user: String(ctx.user || '').slice(0, 30),
+            total: Number(ctx.total) || 0,
+            visited: Number(ctx.visited) || 0,
+            hasLocation: !!ctx.hasLocation,
+            voice: !!ctx.voice,
+          },
+        });
+        break;
+      }
+      case 'asr':       result = await transcribe(body); break;
       case 'normalize': result = await taskNormalize(body); break;
       case 'geocode':   result = await taskGeocode(body);   break;
       case 'query':     result = await taskQuery(body);    break;
